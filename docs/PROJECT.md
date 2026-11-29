@@ -76,6 +76,10 @@ of work. Each entry describes the product, my role, the decisions I made and the
 outcome — no screenshots, no repo, no demo. A short "internal project" note makes
 the confidentiality explicit instead of looking like missing content.
 
+**One entry per project, not per company.** A single employer can host several
+projects worth showing, and each one has its own problem, decisions and outcome.
+The company is an attribute of the entry, not the unit of the timeline.
+
 ## 5. Content model
 
 Content lives in `src/content/` as Astro content collections (Markdown/MDX),
@@ -99,13 +103,15 @@ order: 1
 
 ### `experience`
 
-Enterprise work. No demo or repo links: describe the work instead.
+Enterprise work. One entry **per project**. No demo or repo links: describe the
+work instead.
 
 ```yaml
-# src/content/experience/<slug>.md
-company: "Company name"
-role: "Software Engineer"
-period: "2024 — Present"
+# src/content/experience/<project-slug>.md
+project: "Internal logistics platform"
+company: "Employer or client"
+role: "Backend Engineer"
+period: "2023 — 2024"
 location: "Remote" # optional
 summary: "What the product was, who used it, and what I owned."
 highlights:
@@ -115,6 +121,10 @@ stack: [TypeScript, React, PostgreSQL]
 confidential: true # default; renders the "code not public" note
 order: 1
 ```
+
+- `project` is the title of the entry; `company` is secondary context.
+- Two projects at the same company are two separate entries.
+- Ordering is by `order`, not by date, so the timeline can be curated.
 
 `src/content/experience/_template.md` is the copy-paste template; files starting
 with `_` are ignored by the loader.
@@ -237,10 +247,10 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 
 ### Adding an experience entry
 
-1. Copy `src/content/experience/_template.md` to `<slug>.md` (no leading underscore).
-2. Fill in company, role, period, summary, highlights and stack.
+1. Copy `src/content/experience/_template.md` to `<project-slug>.md` (no leading underscore).
+2. Fill in project, company, role, period, summary, highlights and stack.
 3. Lead with the problem and the outcome, not a task list. One highlight per result.
-4. Add the Spanish version `<slug>.es.md`.
+4. Add the Spanish version `<project-slug>.es.md`.
 
 ### Adding a decision
 
@@ -260,6 +270,7 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 | 2026-11-29 | No blog for now                            | Not needed to reach the audience; scope control.            |
 | 2026-11-29 | "Decisions" as a first-class section       | Shows engineering judgment, not just finished screens.      |
 | 2026-11-29 | Experience section for confidential work   | Enterprise code is private; describe impact, not screenshots. |
+| 2026-11-29 | Experience entries are per project         | One employer can host several projects worth showing.        |
 
 ## 12. Backlog
 
@@ -281,7 +292,7 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 
 - Visual direction: palette, typography, motion — no references chosen yet.
 - Project list: which projects to feature first (none started yet).
-- Experience: one entry per company, or one per project inside a company?
+- Experience: how many projects to include, and how to order them.
 - CV: single PDF per language, or one bilingual PDF?
 - Custom domain, or stay on `tomascgarcia.github.io`?
 - Contact form provider: Formspree, Web3Forms, Resend, or a serverless function?

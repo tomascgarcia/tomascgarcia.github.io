@@ -1,7 +1,8 @@
 ---
-company: "Company name"
+project: "Project name"
+company: "Employer or client"
 role: "Your role"
-period: "2024 — Present"
+period: "2023 — 2024"
 location: "Remote"
 summary: "One or two sentences: what the product was, who used it, and what you owned."
 highlights:
@@ -14,4 +15,4 @@ order: 1
 
 Optional: a longer write-up of the project, the constraints and the decisions.
 
-Copy this file to `<slug>.md` (without the leading underscore) to publish it.
+Copy this file to `<project-slug>.md` (without the leading underscore) to publish it.

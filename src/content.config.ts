@@ -5,6 +5,7 @@ const experience = defineCollection({
   // Files starting with `_` are ignored, so `_template.md` stays as a reference.
   loader: glob({ pattern: '**/[!_]*.md', base: './src/content/experience' }),
   schema: z.object({
+    project: z.string(),
     company: z.string(),
     role: z.string(),
     period: z.string(),
