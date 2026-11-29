@@ -1,0 +1,29 @@
+# dependencias y salidas de build
+node_modules/
+dist/
+.astro/
+
+# control de versiones y CI
+.git/
+.gitignore
+.github/
+
+# editores
+.vscode/
+.idea/
+
+# variables de entorno y logs
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# sistema y documentación
+.DS_Store
+README.md
+AGENTS.md
+Dockerfile
+.dockerignore
