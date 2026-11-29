@@ -1,8 +1,9 @@
 ---
+import "../styles/global.css";
 import VideoBackground from "../components/VideoBackground.astro";
 ---
 
-<html lang="en">
+<html lang="en" class="h-full">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -11,17 +12,7 @@ import VideoBackground from "../components/VideoBackground.astro";
     <meta name="generator" content={Astro.generator} />
     <title>Tomas G</title>
   </head>
-  <body>
+  <body class="m-0 h-full w-full bg-black">
     <VideoBackground />
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    background: #000;
-  }
-</style>
