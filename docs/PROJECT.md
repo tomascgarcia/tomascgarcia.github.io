@@ -32,7 +32,8 @@ Non-goals for now: blog, CMS, user accounts, contact form backend.
 ## 3. Structure
 
 **Single page.** Everything lives on `/` as anchor-linked sections. There are no
-per-section routes: work, about and contact are `#work`, `#about`, `#contact`.
+per-section routes: work, experience, about and contact are `#work`,
+`#experience`, `#about`, `#contact`.
 
 | Route             | Page                          | Status              |
 | ----------------- | ----------------------------- | ------------------- |
@@ -59,12 +60,21 @@ detail page** for now. If a project needs a long write-up, it becomes a
 
 1. **Hero** — name, one-line positioning ("what I do"), primary CTA to `#work`.
 2. **Selected work** — 3-4 featured project cards with demo + repo links.
-3. **About** — short bio, LinkedIn, CV download.
-4. **Decisions** — 2-3 technical decisions, each with problem, options, trade-off, outcome.
-5. **Contact** — social links + CV download. Email form later.
-6. **Footer** — language switch, socials, copyright.
+3. **Experience** — enterprise projects described by role, problem and impact.
+4. **About** — short bio, LinkedIn, CV download.
+5. **Decisions** — 2-3 technical decisions, each with problem, options, trade-off, outcome.
+6. **Contact** — social links + CV download. Email form later.
+7. **Footer** — language switch, socials, copyright.
 
 Header is fixed and links to each anchor; it is the only navigation.
+
+### Why an Experience section
+
+Most of my work has been on **enterprise projects whose code I do not own and
+cannot show**. Until there are public projects, Experience is the primary proof
+of work. Each entry describes the product, my role, the decisions I made and the
+outcome — no screenshots, no repo, no demo. A short "internal project" note makes
+the confidentiality explicit instead of looking like missing content.
 
 ## 5. Content model
 
@@ -86,6 +96,28 @@ repoUrl: "https://github.com/..."
 featured: true
 order: 1
 ```
+
+### `experience`
+
+Enterprise work. No demo or repo links: describe the work instead.
+
+```yaml
+# src/content/experience/<slug>.md
+company: "Company name"
+role: "Software Engineer"
+period: "2024 — Present"
+location: "Remote" # optional
+summary: "What the product was, who used it, and what I owned."
+highlights:
+  - "Shipped X that did Y, measured by Z."
+  - "Led the migration from A to B, cutting C."
+stack: [TypeScript, React, PostgreSQL]
+confidential: true # default; renders the "code not public" note
+order: 1
+```
+
+`src/content/experience/_template.md` is the copy-paste template; files starting
+with `_` are ignored by the loader.
 
 ### `decisions`
 
@@ -203,6 +235,13 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 4. Add the Spanish version `<slug>.es.md`.
 5. Run `astro build` and check the card in both locales.
 
+### Adding an experience entry
+
+1. Copy `src/content/experience/_template.md` to `<slug>.md` (no leading underscore).
+2. Fill in company, role, period, summary, highlights and stack.
+3. Lead with the problem and the outcome, not a task list. One highlight per result.
+4. Add the Spanish version `<slug>.es.md`.
+
 ### Adding a decision
 
 1. Create `src/content/decisions/<slug>.md` with the frontmatter above.
@@ -220,6 +259,7 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 | 2026-11-29 | Remove the placeholder video               | Replaced by real sections; video was temporary.             |
 | 2026-11-29 | No blog for now                            | Not needed to reach the audience; scope control.            |
 | 2026-11-29 | "Decisions" as a first-class section       | Shows engineering judgment, not just finished screens.      |
+| 2026-11-29 | Experience section for confidential work   | Enterprise code is private; describe impact, not screenshots. |
 
 ## 12. Backlog
 
@@ -227,6 +267,7 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 - [ ] Base layout, header with anchor nav, footer, language switch
 - [ ] i18n routing (EN/ES) and translation strategy
 - [ ] `projects` collection + `#work` cards (demo + repo links)
+- [ ] `experience` collection + `#experience` section (content pending)
 - [ ] `decisions` collection + `#decisions` section
 - [ ] `#about` with bio, LinkedIn, CV download
 - [ ] `#contact` with social links + CV download
@@ -240,6 +281,7 @@ Flow: `feature/*` → PR → `develop` → PR → `main` → deploy.
 
 - Visual direction: palette, typography, motion — no references chosen yet.
 - Project list: which projects to feature first (none started yet).
+- Experience: one entry per company, or one per project inside a company?
 - CV: single PDF per language, or one bilingual PDF?
 - Custom domain, or stay on `tomascgarcia.github.io`?
 - Contact form provider: Formspree, Web3Forms, Resend, or a serverless function?

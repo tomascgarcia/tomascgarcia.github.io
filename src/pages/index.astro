@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import VideoBackground from "../components/VideoBackground.astro";
+import ExperienceSection from "../components/ExperienceSection.astro";
 ---
 
 <html lang="en" class="h-full">
@@ -12,7 +13,10 @@ import VideoBackground from "../components/VideoBackground.astro";
     <meta name="generator" content={Astro.generator} />
     <title>Tomas G</title>
   </head>
-  <body class="m-0 h-full w-full bg-black">
-    <VideoBackground />
+  <body class="m-0 min-h-full bg-black">
+    <section class="h-dvh w-full">
+      <VideoBackground />
+    </section>
+    <ExperienceSection />
   </body>
 </html>
